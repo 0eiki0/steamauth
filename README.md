@@ -8,7 +8,7 @@ Anmeldung und Registrierung in Discourse mit einem **Steam-Konto**.
   nachträglich verbinden und wieder trennen
 - Box **„Gerade auf Steam“** in der linken Seitenleiste: zeigt angemeldeten Nutzern, wer
   mit verknüpftem Steam-Konto gerade auf Steam online ist (grüner Rand = spielt gerade,
-  Tooltip mit Spielname)
+  Tooltip mit Spielname, Klick öffnet das Steam-Profil)
 - Kein zusätzliches Gem nötig: Steam-OpenID wird direkt im Plugin umgesetzt, jede
   Anmeldung wird bei Steam selbst gegengeprüft
 

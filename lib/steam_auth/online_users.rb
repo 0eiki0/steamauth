@@ -59,7 +59,8 @@ module ::SteamAuth
 
       users
         .filter_map do |user|
-          player = players[steam_ids_by_user[user.id]]
+          steam_id = steam_ids_by_user[user.id]
+          player = players[steam_id]
           state = STATES[player&.dig("personastate").to_i]
           next if state.nil?
 
@@ -71,9 +72,17 @@ module ::SteamAuth
             steam_name: player["personaname"].presence,
             state: state,
             game: player["gameextrainfo"].presence,
+            profile_url: profile_url(player, steam_id),
           }
         end
         .sort_by { |u| [u[:game] ? 0 : 1, STATE_ORDER[u[:state]], u[:username].downcase] }
+    end
+
+    # Nur echte Steam-Community-Links verwenden, sonst den Link über die SteamID64 bauen
+    def self.profile_url(player, steam_id)
+      url = player["profileurl"].to_s
+      return url if url.match?(%r{\Ahttps://steamcommunity\.com/(id|profiles)/[^/?#\s]+/?\z})
+      "https://steamcommunity.com/profiles/#{steam_id}"
     end
 
     # Wer in Discourse "Profil und Anwesenheit verbergen" gewählt hat, wird nicht angezeigt

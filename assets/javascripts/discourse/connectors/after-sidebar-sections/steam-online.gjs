@@ -106,8 +106,9 @@ export default class SteamOnline extends Component {
         <div class="steam-online-box__users">
           {{#each this.visibleUsers as |user|}}
             <a
-              href="/u/{{user.username}}"
-              data-user-card={{user.username}}
+              href={{user.profile_url}}
+              target="_blank"
+              rel="noopener noreferrer"
               title={{user.title}}
               class="steam-online-box__user
                 steam-online-box__user--{{user.state}}
