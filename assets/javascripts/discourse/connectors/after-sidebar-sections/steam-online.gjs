@@ -3,6 +3,7 @@ import { tracked } from "@glimmer/tracking";
 import { service } from "@ember/service";
 import boundAvatarTemplate from "discourse/helpers/bound-avatar-template";
 import { ajax } from "discourse/lib/ajax";
+import { modifier } from "ember-modifier";
 import I18n from "discourse-i18n";
 
 const REFRESH_INTERVAL = 2 * 60 * 1000; // so oft wie der Server-Cache
@@ -19,6 +20,17 @@ export default class SteamOnline extends Component {
   @service siteSettings;
 
   @tracked users = [];
+
+  // Die Box wird in einen eigenen Container gerendert, der ans Ende der Seitenleiste
+  // gehängt wird. So steht sie unter anderen Boxen am selben Platz (z. B. "Gerade online"),
+  // egal in welcher Reihenfolge Plugins und Themes geladen werden.
+  container = document.createElement("div");
+
+  placeContainer = modifier((marker) => {
+    this.container.className = "steam-online-box-container";
+    marker.parentElement?.appendChild(this.container);
+    return () => this.container.remove();
+  });
 
   constructor() {
     super(...arguments);
@@ -46,7 +58,9 @@ export default class SteamOnline extends Component {
       }
     } catch {
       // Box einfach ausblenden, wenn Steam gerade nicht erreichbar ist
-      this.users = [];
+      if (!this.isDestroying && !this.isDestroyed) {
+        this.users = [];
+      }
     }
   }
 
@@ -77,6 +91,8 @@ export default class SteamOnline extends Component {
   }
 
   <template>
+    <span hidden {{this.placeContainer}}></span>
+    {{#in-element this.container insertBefore=null}}
     {{#if this.users.length}}
       <div class="steam-online-box">
         <div class="steam-online-box__header">
@@ -103,5 +119,6 @@ export default class SteamOnline extends Component {
         </div>
       </div>
     {{/if}}
+    {{/in-element}}
   </template>
 }
