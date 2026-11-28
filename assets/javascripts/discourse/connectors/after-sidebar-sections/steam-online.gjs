@@ -22,13 +22,16 @@ export default class SteamOnline extends Component {
   @tracked users = [];
 
   // Die Box wird in einen eigenen Container gerendert, der ans Ende der Seitenleiste
-  // gehängt wird. So steht sie unter anderen Boxen am selben Platz (z. B. "Gerade online"),
+  // gehängt wird (vor der Fußleiste). So steht sie unter anderen Boxen am selben Platz (z. B. "Gerade online"),
   // egal in welcher Reihenfolge Plugins und Themes geladen werden.
   container = document.createElement("div");
 
   placeContainer = modifier((marker) => {
     this.container.className = "steam-online-box-container";
-    marker.parentElement?.appendChild(this.container);
+    const parent = marker.parentElement;
+    // Die Fußleiste der Seitenleiste (+ und Tastatur-Buttons) bleibt ganz unten
+    const footer = parent?.querySelector(":scope > .sidebar-footer-wrapper");
+    parent?.insertBefore(this.container, footer || null);
     return () => this.container.remove();
   });
 

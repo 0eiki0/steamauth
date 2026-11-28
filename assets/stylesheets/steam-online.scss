@@ -11,7 +11,7 @@
   &__header {
     display: flex;
     align-items: center;
-    gap: 0.4em;
+    gap: 0.35em;
     margin-bottom: 0.6em;
     font-size: var(--font-down-1);
     font-weight: bold;
@@ -38,7 +38,7 @@
     padding: 0.1em 0.5em;
     border-radius: 999px;
     flex-shrink: 0;
-    font-size: var(--font-down-1);
+    font-size: var(--font-down-2);
     font-weight: normal;
     color: var(--steam-online);
     background: rgba(87, 203, 222, 0.15);
