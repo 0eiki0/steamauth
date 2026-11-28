@@ -7,3 +7,11 @@ plugins:
     secret: true
   steam_login_import_avatar:
     default: true
+  steam_online_box_enabled:
+    default: true
+    client: true
+  steam_online_box_max_users:
+    default: 30
+    min: 1
+    max: 200
+    client: true

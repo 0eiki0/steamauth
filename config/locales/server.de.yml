@@ -3,3 +3,5 @@ de:
     steam_login_enabled: "Anmeldung und Registrierung mit Steam erlauben"
     steam_web_api_key: "Steam Web API Key (https://steamcommunity.com/dev/apikey). Optional, aber empfohlen: damit werden Steam-Name und Profilbild übernommen."
     steam_login_import_avatar: "Bei der Registrierung das Steam-Profilbild als Avatar übernehmen (nur wenn noch kein eigenes Bild gesetzt ist)"
+    steam_online_box_enabled: "Box „Gerade auf Steam“ in der linken Seitenleiste anzeigen (nur für angemeldete Nutzer, benötigt den Steam Web API Key)"
+    steam_online_box_max_users: "Maximale Anzahl Profilbilder in der Box „Gerade auf Steam“"

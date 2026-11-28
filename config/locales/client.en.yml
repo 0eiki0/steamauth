@@ -5,3 +5,14 @@ en:
         name: "Steam"
         title: "Log in with Steam"
         sr_title: "Log in with Steam"
+    steam_online:
+      title: "On Steam now"
+      count:
+        one: "%{count} online"
+        other: "%{count} online"
+      playing: "playing %{game}"
+      states:
+        online: "Online"
+        busy: "Busy"
+        away: "Away"
+        snooze: "Snooze"

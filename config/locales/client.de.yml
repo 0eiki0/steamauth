@@ -5,3 +5,14 @@ de:
         name: "Steam"
         title: "Mit Steam anmelden"
         sr_title: "Mit Steam anmelden"
+    steam_online:
+      title: "Gerade auf Steam"
+      count:
+        one: "%{count} online"
+        other: "%{count} online"
+      playing: "spielt %{game}"
+      states:
+        online: "Online"
+        busy: "Beschäftigt"
+        away: "Abwesend"
+        snooze: "Schläft"
